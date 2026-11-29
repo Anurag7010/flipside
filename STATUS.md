@@ -22,3 +22,11 @@
 - Decision: preview.sh computes "after" in a scratch clone (Flagsmith's own engine, not a local re-implementation).
 - Spike objects deleted; `flag list --json --jq length` → 0.
 - Details: skills/flipside/references/cli-cheatsheet.md
+
+## 16:03 — Thin slice scripts written
+- AC1 VERIFIED: `./demo/seed.sh` twice → first run "created …" ×3, second run "skip …" ×3.
+- VERIFIED string values: `flag update t1 --value hello --yes` → `flag get` and `eval` both return `"hello"`.
+- AC2 VERIFIED: `preview.sh new-checkout Development segment:pro-users=on` → 10-row table, "3 of 10 users flip", 2.2 s;
+  `flag get new-checkout` before == after `{"enabled":false,"segment_overrides":0,"value":null}`; scratch env deleted (`["Development"]`).
+- AC4 (partial) VERIFIED: `apply.sh <id>` with no PR → `NOT MERGED: no PR for flipside/<id>. Refusing.` exit=2.
+- Pending: GitHub remote for AC3–AC6.

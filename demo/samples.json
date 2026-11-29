@@ -1,0 +1,15 @@
+{
+  "_note": "SIMULATED users for previews. Not real people. Evaluated transiently: nothing is persisted in Flagsmith.",
+  "users": [
+    {"id": "alice",  "traits": {"plan": "pro",  "country": "IN"}},
+    {"id": "bob",    "traits": {"plan": "free", "country": "US"}},
+    {"id": "chen",   "traits": {"plan": "pro",  "country": "SG"}},
+    {"id": "dana",   "traits": {"plan": "free", "country": "DE"}},
+    {"id": "emeka",  "traits": {"plan": "team", "country": "NG"}},
+    {"id": "fatima", "traits": {"plan": "free", "country": "AE"}},
+    {"id": "gus",    "traits": {"plan": "pro",  "country": "BR"}},
+    {"id": "hana",   "traits": {"plan": "team", "country": "JP"}},
+    {"id": "ivan",   "traits": {"plan": "free", "country": "PL"}},
+    {"id": "jo",     "traits": {"plan": "free", "country": "GB"}}
+  ]
+}
