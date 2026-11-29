@@ -1,0 +1,7 @@
+# Proposer brief (shared)
+Read /home/claude/research/01-research.md first (Flagsmith research, prior art section F is important).
+Constraints: solo builder, new to Flagsmith, MacBook Air M2 8GB, Docker works. Build window ~90 minutes using Claude Code. Zero spend: self-hosted OSS Flagsmith via docker compose (Postgres only; avoid ClickHouse), free/OSS libs only, no paid APIs or LLM APIs (a local tool or no LLM at runtime; if an LLM is needed, it must be the user's existing Claude Code). Demo video < 3 min. One project may enter multiple tracks.
+Judging (equal): Use of Flagsmith, Impact, Creativity, Demo video. Track criteria in the research file.
+AVOID crowded ideas unless the twist is substantial: VS Code flag lens, stale-flag sweepers, environment drift diff, blast-radius preview, CI flag gates, experiment designer/verdict agents/skills, incident drills, and the page's example ideas.
+Output (max 350 words, markdown): Name + one-sentence pitch; Track(s); User; Painful problem; Evidence it's real (cite issue numbers/URLs from research or new search, tag VERIFIED/INFERRED/UNKNOWN); What Flagsmith does in it (specific APIs/CLI/webhooks); 30-second demo moment; Closest existing solutions; Hardest technical risk; MVP (bullets); Hours estimate; Zero-cost proof.
+You may do up to 3 quick web searches to verify. Do not read other proposals in /home/claude/research/debate/. Write your proposal to the file path given, then reply with just "done".
