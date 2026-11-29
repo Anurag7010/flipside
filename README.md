@@ -236,29 +236,6 @@ Also in the same space: flagtrail, flagsmith-slack-approvals and others (approva
 
 </details>
 
-<details>
-<summary><b>Roadmap</b></summary>
-
-<br>
-
-- GitHub Action that re-runs `preview.sh` on PRs touching `flagchanges/` and posts the table (needs a Flagsmith reachable from CI).
-- Staged rollouts: a percentage override ramped through successive PRs (10 → 50 → 100), each with its own table.
-- HMAC-verified webhook receiver that alerts on drift as it happens.
-- Run the app's tests under the proposed state with the SDK's offline local-file mode, and add pass/fail to the PR.
-- Load sample users from real identities (opt-in) instead of a static file.
-
-</details>
-
-<details>
-<summary><b>AI tool use</b></summary>
-
-<br>
-
-Built with Claude Code. The author reviewed the code and can explain every line (see [`docs/EXPLAIN.md`](docs/EXPLAIN.md)).
-There are no LLM calls in the scripts. The demo video was made with Remotion and an ElevenLabs voice (script: [`video/script.md`](video/script.md)).
-
-</details>
-
 ---
 
 <div align="center">
