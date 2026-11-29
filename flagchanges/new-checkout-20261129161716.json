@@ -1,0 +1,94 @@
+{
+  "id": "new-checkout-20261129161716",
+  "feature": "new-checkout",
+  "environment": "Development",
+  "change": "segment:pro-users=on",
+  "target": {
+    "segment": "pro-users",
+    "enabled": true,
+    "value": null
+  },
+  "before": {
+    "default": {
+      "enabled": false,
+      "identity_overrides": 0,
+      "segment_overrides": 0,
+      "value": null
+    },
+    "segment": null
+  },
+  "before_hash": "291a6901e2c002ce90049df78dd73c6e8ccc87c38f5df989836acca810717aa3",
+  "table": [
+    {
+      "id": "alice",
+      "traits": "plan=pro,country=IN",
+      "before": "OFF",
+      "after": "ON",
+      "flips": true
+    },
+    {
+      "id": "bob",
+      "traits": "plan=free,country=US",
+      "before": "OFF",
+      "after": "OFF",
+      "flips": false
+    },
+    {
+      "id": "chen",
+      "traits": "plan=pro,country=SG",
+      "before": "OFF",
+      "after": "ON",
+      "flips": true
+    },
+    {
+      "id": "dana",
+      "traits": "plan=free,country=DE",
+      "before": "OFF",
+      "after": "OFF",
+      "flips": false
+    },
+    {
+      "id": "emeka",
+      "traits": "plan=team,country=NG",
+      "before": "OFF",
+      "after": "OFF",
+      "flips": false
+    },
+    {
+      "id": "fatima",
+      "traits": "plan=free,country=AE",
+      "before": "OFF",
+      "after": "OFF",
+      "flips": false
+    },
+    {
+      "id": "gus",
+      "traits": "plan=pro,country=BR",
+      "before": "OFF",
+      "after": "ON",
+      "flips": true
+    },
+    {
+      "id": "hana",
+      "traits": "plan=team,country=JP",
+      "before": "OFF",
+      "after": "OFF",
+      "flips": false
+    },
+    {
+      "id": "ivan",
+      "traits": "plan=free,country=PL",
+      "before": "OFF",
+      "after": "OFF",
+      "flips": false
+    },
+    {
+      "id": "jo",
+      "traits": "plan=free,country=GB",
+      "before": "OFF",
+      "after": "OFF",
+      "flips": false
+    }
+  ],
+  "pr_body": "Flipside change request: `new-checkout` in **Development** → `segment:pro-users=on`\n\nNothing changes in Flagsmith until this PR is merged and `apply.sh new-checkout-20261129161716` runs. Apply refuses if the flag changed after this preview (before_hash `291a6901e2c0`).\n\n```\nalice    plan=pro,country=IN  OFF→ON  *\nbob      plan=free,country=US OFF→OFF\nchen     plan=pro,country=SG  OFF→ON  *\ndana     plan=free,country=DE OFF→OFF\nemeka    plan=team,country=NG OFF→OFF\nfatima   plan=free,country=AE OFF→OFF\ngus      plan=pro,country=BR  OFF→ON  *\nhana     plan=team,country=JP OFF→OFF\nivan     plan=free,country=PL OFF→OFF\njo       plan=free,country=GB OFF→OFF\n3 of 10 users flip (* = flips; users are SIMULATED)\n```\n"
+}
