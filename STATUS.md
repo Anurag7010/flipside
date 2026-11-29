@@ -11,3 +11,14 @@
 - VERIFIED `flagsmith evaluate --help`: `--identity X --trait k=v` is a what-if that does not persist the identity.
 - VERIFIED video: vhs 5 s tape → t.mp4, ffprobe duration 5.04; `say -o t.aiff` → 0.58 s.
 - Pending (user): first account, org API key, SDK key → `.env`.
+
+## 15:59 — Riskiest-first spike: PASSED (no fallback needed)
+- Auth: `flagsmith login` (browser OAuth, keychain) + `init` by the user. No .env needed; `.env.example` kept for reference.
+  Found: the login link prints `:8080`; on Docker it must be `:8000`.
+- VERIFIED transient identity eval: `flagsmith eval spike-test --identity alice --trait plan=pro --jq .enabled` → `false` (default off); identities endpoint count `0` afterwards.
+- VERIFIED write + read-back: `flag update spike-test --enable --yes` → `flag get --jq .enabled` → `true`; eval → `true`.
+- VERIFIED segment override: alice/pro → `true TARGETING_MATCH; segment=spike-pro`, bob/free → `false DEFAULT`.
+- VERIFIED scratch clone for "after": `environment clone Development flipside-scratch --yes` (0.36 s) → change there → bob `true` there; Development unchanged `false`; then deleted.
+- Decision: preview.sh computes "after" in a scratch clone (Flagsmith's own engine, not a local re-implementation).
+- Spike objects deleted; `flag list --json --jq length` → 0.
+- Details: skills/flipside/references/cli-cheatsheet.md
