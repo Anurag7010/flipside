@@ -1,6 +1,6 @@
 # Status
 
-## 15:40 — Workspace setup (done, awaiting go-ahead)
+## 15:33 — Workspace setup (done, awaiting go-ahead)
 - Repo skeleton, CLAUDE.md, PLAN.md, Makefile, .gitignore, .env.example, 2 subagents, .claude/settings.json (deny-only).
 - Compose: official file trimmed (task processor removed, experimentation + Prometheus off).
 - VERIFIED `curl -w '%{http_code}' http://localhost:8000/health/liveness/` → 200; dashboard `/` → 200.
