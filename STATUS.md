@@ -61,3 +61,8 @@
 - `uv run --with pillow python video/build.py` → video/out/flipside-demo.mp4: 138.8 s, h264 1280x720 + aac, mean −21.4 dB; captions burned in (Pillow + ffmpeg overlay; this ffmpeg lacks the subtitles filter), SRT at video/captions.srt.
 - QA frames at 10/45/75/100/130 s checked: no keys or tokens visible.
 - History rewritten to remove Co-Authored-By trailers (user request); main force-pushed.
+
+## 16:44 — AC9 fresh clone VERIFIED (with caveat)
+- `git clone https://github.com/Anurag7010/flipside` into scratchpad → copied flagsmith.json (stands in for `flagsmith init`) →
+  `make up` → "Flagsmith healthy"; `make seed` → skips; `make test` → 7 PASS 0 failures; `make demo` → table + id.
+- Caveat: reused this machine's CLI login and existing Postgres volume; a brand-new database + first-account flow was not re-run from scratch.
