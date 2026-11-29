@@ -5,3 +5,4 @@
 video/out/
 *.aiff
 flagsmith.json
+.playwright-mcp/
