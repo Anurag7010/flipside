@@ -81,3 +81,10 @@
 - preview segment:pro-users=on → `3 of 10 users flip` / `flipping users: country=BR,IN,SG · plan=pro (all 3)`
 - Video: Remotion 4.0.242 (`video/remotion`), voice ElevenLabs Brian / eleven_multilingual_v2 (free tier, 1,345 credits).
   `ffprobe`: 99.6 s, h264 1280x720 + aac; loudnorm → mean −20.0 dB, max −1.4 dB. Frames checked at 10/26/45/60/72/76/92/96 s.
+
+## 18:05 — Demo video v3 (Track 4 focus) + README images
+- Added scenes: "How it works" flow, PR #5 table (real body from `gh pr view 5`). Outro: Track 4 spec sheet.
+- Motion pass against a no-slop checklist: flat background, no Ken Burns, no bounce, group entrances, near-hard cuts, one hero moment.
+- `ffprobe`: 122.6 s, h264 1280x720 + aac (loudnorm −16 LUFS). Stills checked at 5/11/22/40/53/55/56/58/60/64/70/79/84/89/96/100/108/115/121 s.
+- Screenshots: docs/img/t4-1-workflow.png, t4-2-who-flips-pr.png, t4-3-drift-refused.png, revert.png, outro.png.
+- Planning/reference files moved to private/ (gitignored) and removed from main's history (backup bundle in private/).

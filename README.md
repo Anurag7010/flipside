@@ -7,7 +7,11 @@ that turns a Flagsmith flag change into a GitHub pull request. The PR shows **ex
 Nothing changes in Flagsmith until a human merges the PR. The apply step **refuses if the flag drifted** after the
 PR was opened, and every apply can be **reverted with one command**. It runs against **self-hosted open-source Flagsmith**.
 
-Built for Toggle Wars (Flagsmith hackathon). Tracks: **T4 (primary), T3, T2**.
+Built for Toggle Wars (Flagsmith hackathon), **Track 4: Flagsmith Agent Skills**.
+
+**Demo video (2:03):** _link added at submission_
+
+![How Flipside works: agent → preview.sh → pull request → human merge → apply.sh](docs/img/t4-1-workflow.png)
 
 ## The problem
 Open-source Flagsmith has no Change Requests, scheduling, RBAC or audit log. Those are paid features
@@ -51,6 +55,26 @@ DRIFT: default.value was "Classic checkout", now "Hand Edit". Refusing.
 ```
 
 (All output above is real output from this repo's runs; see `STATUS.md`. The 10 users are **simulated** sample identities.)
+
+| The PR shows who flips | Drift → apply refuses | One-command revert |
+|---|---|---|
+| ![PR #5 table: alice, chen and gus flip OFF→ON](docs/img/t4-2-who-flips-pr.png) | ![apply.sh refuses with DRIFT and exit 3](docs/img/t4-3-drift-refused.png) | ![revert.sh restores the pre-apply snapshot](docs/img/revert.png) |
+
+The screenshots are frames from the demo video: the terminal footage is real `vhs` recordings, and the PR card shows the real body of
+[PR #5](https://github.com/Anurag7010/flipside/pull/5).
+
+## The skill, start to finish (Track 4)
+| Step | Who | What happens | Flagsmith CLI used |
+|---|---|---|---|
+| 1 | you | "turn on new-checkout for pro users in Development" | — |
+| 2 | agent | runs `preview.sh`: snapshot + sha256, evaluates every sample user, clones the environment, applies the change in the clone, evaluates again, deletes the clone | `environment list`, `flag get`, `eval --identity --trait`, `environment clone`, `flag update`, `environment delete` |
+| 3 | agent | commits `flagchanges/<id>.json` on a branch and opens a PR with the who-flips table | — (`git`, `gh`) |
+| 4 | human | reviews and merges: **the merge is the approval** | — |
+| 5 | agent | runs `apply.sh <id>`: refuses unless merged (exit 2) or if the flag drifted (exit 3), applies, re-checks all users against the table (exit 4 on mismatch), writes a revert file | `flag get`, `eval`, `flag update` |
+| 6 | anyone | `revert.sh <id>`: refuses on drift, restores the snapshot | `flag update` / `flag delete --segment` |
+
+Tested with **Claude Code** on **claude-opus-5-5** (interactive, and headless with `claude -p`). The skill follows the
+[agentskills.io](https://agentskills.io/specification) format and passes `skills-ref validate`.
 
 ## How it works
 
