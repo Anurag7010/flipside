@@ -1,0 +1,29 @@
+{
+  "id": "new-checkout-20261129163245",
+  "feature": "new-checkout",
+  "environment": "Development",
+  "segment": "pro-users",
+  "after_hash": "a1c45219f94ff6870aa3bcaa7b3b5eccd0e53b3e9f4b08cf32faf708e6e9ab83",
+  "after": {
+    "default": {
+      "enabled": false,
+      "identity_overrides": 0,
+      "segment_overrides": 1,
+      "value": null
+    },
+    "segment": {
+      "enabled": true,
+      "priority": 0,
+      "value": null
+    }
+  },
+  "restore": {
+    "default": {
+      "enabled": false,
+      "identity_overrides": 0,
+      "segment_overrides": 0,
+      "value": null
+    },
+    "segment": null
+  }
+}

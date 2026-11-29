@@ -35,7 +35,9 @@ that undoes it.
 - **`evaluate <key> <feature>`**: for each sample user, runs
   `flagsmith eval <feature> --identity <id> --trait plan=pro ...`. This asks Flagsmith's own engine what that
   user would get. The CLI evaluates these transiently: no identity is saved (checked: identity count stays 0).
-- **`table` / `print_table`**: pairs before/after per user, marks rows that differ with `*`, counts them.
+- **`table` / `print_table`**: pairs before/after **by user id** (fails if a user is missing), marks rows that differ with `*`, counts them.
+- **`users_drift`**: re-evaluates the sample users and compares with the PR's "before" column.
+- If any single `flagsmith eval` fails, `evaluate` exits with an error (macOS bash 3.2 has no `inherit_errexit`, so this is explicit).
 
 ## preview.sh step by step
 1. Parse the change: `on`, `off`, `value=<text>`, `segment:<name>=on|off`.
@@ -52,6 +54,8 @@ that undoes it.
 2. Read the change file **from the merge commit** (`git show <merge-oid>:flagchanges/<id>.json`), so a file edited
    locally after review cannot be applied.
 3. Take a fresh `state` and hash it. If it differs from `before_hash` → print the DRIFT lines, exit 3.
+   Then re-evaluate every sample user and compare with the PR's "before" column (`users_drift`). This catches edits the
+   hash can't see, like another segment's override being toggled (the override *count* stays the same). Mismatch → exit 3.
 4. Apply with one `flag update`, then write `<id>.revert.json` holding the after-state hash and the before state.
 5. Evaluate the sample users again in the real environment and compare with the PR table. If they differ, exit 4.
 
@@ -79,4 +83,6 @@ Finally it checks the state equals the original snapshot.
 - The sample table shows sample users, not your whole user base.
 - Percentage splits and multivariate weights are not previewed. Only on/off, string values and one segment override.
 - Revert cannot restore a value that was `null` before a value change (marked `shortcut:` in revert.sh).
-- Drift is checked when apply runs. A change made between the check and the write (a fraction of a second) is not caught.
+- Drift is checked when apply runs. A change made between the check and the write (a fraction of a second) is not caught,
+  nor a change that touches no hashed field and no sample user's result.
+- revert does not restore a segment override's priority; it then reports PARTIAL (exit 4).

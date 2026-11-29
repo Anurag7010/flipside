@@ -17,8 +17,9 @@ C=$(git show "$OID:flagchanges/$ID.json") || die "flagchanges/$ID.json not in me
 F=$(jq -r .feature <<<"$C") ENV=$(jq -r .environment <<<"$C") SEG=$(jq -r '.target.segment // ""' <<<"$C")
 KEY=$(env_key "$ENV")
 NOW=$(state "$KEY" "$F" "$SEG")
-[ "$(hash "$NOW")" = "$(jq -r .before_hash <<<"$C")" ] || { drift "$(jq -c .before <<<"$C")" "$NOW" || true; exit 3; }
-echo "no drift (hash $(hash "$NOW" | cut -c1-12))"
+[ "$(hash "$NOW")" = "$(jq -r .before_hash <<<"$C")" ] || { drift "$(jq -c .before <<<"$C")" "$NOW" && echo "DRIFT: state hash changed. Refusing."; exit 3; }
+users_drift "$KEY" "$F" "$C" || exit 3
+echo "no drift (hash $(hash "$NOW" | cut -c1-12); all $(jq '.table | length' <<<"$C") users still match the PR's before column)"
 
 set_flag "$KEY" "$F" "$SEG" "$(jq -c .target.enabled <<<"$C")" "$(jq -c .target.value <<<"$C")"
 AFTER=$(state "$KEY" "$F" "$SEG")

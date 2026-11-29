@@ -66,3 +66,12 @@
 - `git clone https://github.com/Anurag7010/flipside` into scratchpad → copied flagsmith.json (stands in for `flagsmith init`) →
   `make up` → "Flagsmith healthy"; `make seed` → skips; `make test` → 7 PASS 0 failures; `make demo` → table + id.
 - Caveat: reused this machine's CLI login and existing Postgres volume; a brand-new database + first-account flow was not re-run from scratch.
+
+## 16:50 — Reviewer findings fixed
+- Drift now also re-evaluates sample users vs the PR's "before" column (catches edits the state hash can't see).
+  VERIFIED live: `users_drift` on the checkout-banner change → `DRIFT: user alice was ON(Hand Edit), now ON(Quick fix from the dashboard). Refusing.` (×10).
+  VERIFIED happy path: `apply.sh new-checkout-20261129163245` → `no drift (hash 291a6901e2c0; all 10 users still match …)`, `verified: 10/10`; `revert.sh` → reverted.
+- Table joins on user id and fails on a missing user; a failed eval now aborts (bash 3.2: no inherit_errexit). Silent exit 3 now prints `DRIFT: state hash changed`.
+- `make test` → 9 PASS, 0 failures.
+- gitleaks: `gitleaks git .` → no leaks found (all history). `gitleaks dir .` → 2 findings, both in `.env` (gitignored, never committed; values redacted).
+- Docs: README/EXPLAIN limits (revert doesn't restore override priority; drift scope), SUBMISSION AC4/AC9 wording.

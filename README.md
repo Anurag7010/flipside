@@ -75,6 +75,8 @@ DRIFT: default.value was "Classic checkout", now "Hand Edit". Refusing.
   Flagsmith's own engine (segments included) computes the result. The clone is deleted when the script exits.
 - **Drift** = the sha256 of the normalised flag state (enabled, value, override counts, the targeted segment
   override) at preview time, compared again at apply time. Any difference prints a `DRIFT:` line per field and exits 3.
+  apply then re-evaluates every sample user and compares with the PR's "before" column, which catches edits the
+  hash can't see (for example another segment's override toggled): `DRIFT: user alice was OFF, now ON. Refusing.`
 - apply reads the change file **from the PR's merge commit**, so what runs is what was reviewed.
 
 Plain-language walkthrough of every script: [`docs/EXPLAIN.md`](docs/EXPLAIN.md).
@@ -103,7 +105,7 @@ make up                      # self-hosted Flagsmith at http://localhost:8000 (P
 flagsmith --api-url http://localhost:8000 login   # the printed link says :8080 — change it to :8000
 flagsmith --api-url http://localhost:8000 init    # creates/binds a project and the Development environment
 make seed                    # segment pro-users, flags new-checkout and checkout-banner (idempotent)
-make test                    # live checks: preview changes nothing, scratch env cleaned, unmerged apply refused
+make test                    # live checks: preview changes nothing, scratch env cleaned, apply with no PR refused
 make demo                    # prints a who-flips table
 ```
 
@@ -143,7 +145,9 @@ Also in the same space: flagtrail, flagsmith-slack-approvals and others (approva
 ## Limitations
 - The table covers **sample users** (`demo/samples.json`, simulated), not your whole user base. Point `FLIPSIDE_SAMPLES` at a file of representative users.
 - Supported changes: on/off, a string value, and one segment override. Not previewed: percentage splits, multivariate weights, identity overrides.
-- Drift is checked at apply time. A change in the fraction of a second between the check and the write is not caught.
+- Drift is checked at apply time, through the state hash and the sample users. A change that affects no sample user and no hashed field
+  (e.g. an identity override's value for a non-sample user) is not caught, and neither is a change in the fraction of a second between the check and the write.
+- revert restores enabled and value, not a segment override's priority; if priority changed, revert reports PARTIAL (exit 4).
 - revert cannot restore a `null` value after a value change (marked `shortcut:` in `revert.sh`).
 - A solo GitHub account can't approve its own PR, so **merge counts as approval**. Use branch protection on teams.
 - Tested on macOS with Flagsmith CLI v2.0.0 and the `flagsmith:latest` Docker image on 2026-11-29.

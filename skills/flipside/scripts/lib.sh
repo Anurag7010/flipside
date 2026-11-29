@@ -61,15 +61,29 @@ evaluate() {
     traits=$(jq -r '[.traits | to_entries[] | "\(.key)=\(.value)"] | join(",")' <<<"$u")
     flagsmith -e "$key" eval "$f" --identity "$id" "${tflags[@]}" \
       --jq "{id: \"$id\", traits: \"$traits\", result: (if .enabled | not then \"OFF\" elif .value == null then \"ON\" else \"ON(\(.value))\" end)}" \
-      | jq -c .
+      | jq -c . || { echo "ERROR: evaluation failed for $id" >&2; exit 1; }  # bash 3.2 has no inherit_errexit
   done
 }
 
-# table <before lines> <after lines> → JSON array of {id,traits,before,after,flips}
+# table <before lines> <after lines> → JSON array of {id,traits,before,after,flips}, joined on user id
 table() {
-  jq -s -c --slurpfile a <(printf '%s\n' "$2") \
-    '[ to_entries[] | .value as $b | ($a[.key]) as $x | {id: $b.id, traits: $b.traits, before: $b.result, after: $x.result, flips: ($b.result != $x.result)} ]' \
-    <(printf '%s\n' "$1")
+  jq -n -c --argjson b "$(jq -s . <<<"$1")" --argjson a "$(jq -s . <<<"$2")" '
+    ($a | map({(.id): .result}) | add) as $am
+    | [ $b[] | if $am[.id] == null then error("no after-result for \(.id)") else
+        {id, traits, before: .result, after: $am[.id], flips: (.result != $am[.id])} end ]'
+}
+
+# users_drift <key> <feature> <change json> → prints DRIFT lines if any sample user's current result differs from the PR's "before"; returns 1 if so.
+# Catches edits the state hash cannot see (e.g. another segment's override toggled; override counts unchanged).
+users_drift() {
+  local got want
+  got=$(evaluate "$1" "$2" | jq -s -c '[.[] | {id, result}]')
+  want=$(jq -c '[.table[] | {id, result: .before}]' <<<"$3")
+  [ "$got" = "$want" ] && return 0
+  jq -rn --argjson g "$got" --argjson w "$want" \
+    '($g | map({(.id): .result}) | add) as $gm | $w[] | select(.result != $gm[.id])
+     | "DRIFT: user \(.id) was \(.result), now \($gm[.id]). Refusing."'
+  return 1
 }
 
 # print_table <table json> → compact fixed-format lines

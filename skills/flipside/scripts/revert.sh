@@ -8,7 +8,7 @@ R="$CHANGES/$1.revert.json"
 F=$(jq -r .feature "$R") ENV=$(jq -r .environment "$R") SEG=$(jq -r '.segment // ""' "$R")
 KEY=$(env_key "$ENV")
 NOW=$(state "$KEY" "$F" "$SEG")
-[ "$(hash "$NOW")" = "$(jq -r .after_hash "$R")" ] || { drift "$(jq -c .after "$R")" "$NOW" || true; exit 3; }
+[ "$(hash "$NOW")" = "$(jq -r .after_hash "$R")" ] || { drift "$(jq -c .after "$R")" "$NOW" && echo "DRIFT: state hash changed. Refusing."; exit 3; }
 
 if [ -n "$SEG" ] && [ "$(jq -c .restore.segment "$R")" = null ]; then
   # The override did not exist before apply: delete it.
