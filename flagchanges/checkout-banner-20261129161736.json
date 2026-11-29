@@ -1,0 +1,94 @@
+{
+  "id": "checkout-banner-20261129161736",
+  "feature": "checkout-banner",
+  "environment": "Development",
+  "change": "value=Faster checkout",
+  "target": {
+    "segment": null,
+    "enabled": null,
+    "value": "Faster checkout"
+  },
+  "before": {
+    "default": {
+      "enabled": true,
+      "identity_overrides": 0,
+      "segment_overrides": 0,
+      "value": "Classic checkout"
+    },
+    "segment": null
+  },
+  "before_hash": "64518dbffcd06801c2b90ece779cac8e8fb1c37b7d29aa2cd5c5c8d8d7143635",
+  "table": [
+    {
+      "id": "alice",
+      "traits": "plan=pro,country=IN",
+      "before": "ON(Classic checkout)",
+      "after": "ON(Faster checkout)",
+      "flips": true
+    },
+    {
+      "id": "bob",
+      "traits": "plan=free,country=US",
+      "before": "ON(Classic checkout)",
+      "after": "ON(Faster checkout)",
+      "flips": true
+    },
+    {
+      "id": "chen",
+      "traits": "plan=pro,country=SG",
+      "before": "ON(Classic checkout)",
+      "after": "ON(Faster checkout)",
+      "flips": true
+    },
+    {
+      "id": "dana",
+      "traits": "plan=free,country=DE",
+      "before": "ON(Classic checkout)",
+      "after": "ON(Faster checkout)",
+      "flips": true
+    },
+    {
+      "id": "emeka",
+      "traits": "plan=team,country=NG",
+      "before": "ON(Classic checkout)",
+      "after": "ON(Faster checkout)",
+      "flips": true
+    },
+    {
+      "id": "fatima",
+      "traits": "plan=free,country=AE",
+      "before": "ON(Classic checkout)",
+      "after": "ON(Faster checkout)",
+      "flips": true
+    },
+    {
+      "id": "gus",
+      "traits": "plan=pro,country=BR",
+      "before": "ON(Classic checkout)",
+      "after": "ON(Faster checkout)",
+      "flips": true
+    },
+    {
+      "id": "hana",
+      "traits": "plan=team,country=JP",
+      "before": "ON(Classic checkout)",
+      "after": "ON(Faster checkout)",
+      "flips": true
+    },
+    {
+      "id": "ivan",
+      "traits": "plan=free,country=PL",
+      "before": "ON(Classic checkout)",
+      "after": "ON(Faster checkout)",
+      "flips": true
+    },
+    {
+      "id": "jo",
+      "traits": "plan=free,country=GB",
+      "before": "ON(Classic checkout)",
+      "after": "ON(Faster checkout)",
+      "flips": true
+    }
+  ],
+  "pr_body": "Flipside change request: `checkout-banner` in **Development** → `value=Faster checkout`\n\nNothing changes in Flagsmith until this PR is merged and `apply.sh checkout-banner-20261129161736` runs. Apply refuses if the flag changed after this preview (before_hash `64518dbffcd0`).\n\n```\nalice    plan=pro,country=IN  ON(Classic checkout)→ON(Faster checkout)  *\nbob      plan=free,country=US ON(Classic checkout)→ON(Faster checkout)  *\nchen     plan=pro,country=SG  ON(Classic checkout)→ON(Faster checkout)  *\ndana     plan=free,country=DE ON(Classic checkout)→ON(Faster checkout)  *\nemeka    plan=team,country=NG ON(Classic checkout)→ON(Faster checkout)  *\nfatima   plan=free,country=AE ON(Classic checkout)→ON(Faster checkout)  *\ngus      plan=pro,country=BR  ON(Classic checkout)→ON(Faster checkout)  *\nhana     plan=team,country=JP ON(Classic checkout)→ON(Faster checkout)  *\nivan     plan=free,country=PL ON(Classic checkout)→ON(Faster checkout)  *\njo       plan=free,country=GB ON(Classic checkout)→ON(Faster checkout)  *\n10 of 10 users flip (* = flips; users are SIMULATED)\n```\n"
+}
