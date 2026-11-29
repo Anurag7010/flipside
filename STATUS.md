@@ -43,3 +43,7 @@
 ## 16:21 — AC6 VERIFIED (drift refusal)
 - User changed checkout-banner in the dashboard to "Hand Edit" after PR #2 was previewed and merged.
 - `apply.sh checkout-banner-20261129161736` → `DRIFT: default.value was "Classic checkout", now "Hand Edit". Refusing.` exit=3; value still "Hand Edit" afterwards.
+
+## 16:23 — AC7 VERIFIED
+- User ran `uvx --from 'git+https://github.com/agentskills/agentskills#subdirectory=skills-ref' skills-ref validate skills/flipside`
+  (skills-ref @ 83021e2be457a9b6679148719c1f6074f0ad975e, Apache-2.0) → `Valid skill: skills/flipside`.
