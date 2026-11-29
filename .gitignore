@@ -8,3 +8,5 @@ flagsmith.json
 .playwright-mcp/
 video/remotion/node_modules/
 video/remotion/out/
+video/remotion/public/*.mp4
+video/remotion/public/*.png

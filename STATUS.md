@@ -75,3 +75,9 @@
 - `make test` → 9 PASS, 0 failures.
 - gitleaks: `gitleaks git .` → no leaks found (all history). `gitleaks dir .` → 2 findings, both in `.env` (gitignored, never committed; values redacted).
 - Docs: README/EXPLAIN limits (revert doesn't restore override priority; drift scope), SUBMISSION AC4/AC9 wording.
+
+## 17:32 — Blast-radius line + new demo video
+- `make test`: 10 PASS (new: "blast-radius line").
+- preview segment:pro-users=on → `3 of 10 users flip` / `flipping users: country=BR,IN,SG · plan=pro (all 3)`
+- Video: Remotion 4.0.242 (`video/remotion`), voice ElevenLabs Brian / eleven_multilingual_v2 (free tier, 1,345 credits).
+  `ffprobe`: 99.6 s, h264 1280x720 + aac; loudnorm → mean −20.0 dB, max −1.4 dB. Frames checked at 10/26/45/60/72/76/92/96 s.
