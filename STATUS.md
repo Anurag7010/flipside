@@ -47,3 +47,9 @@
 ## 16:23 — AC7 VERIFIED
 - User ran `uvx --from 'git+https://github.com/agentskills/agentskills#subdirectory=skills-ref' skills-ref validate skills/flipside`
   (skills-ref @ 83021e2be457a9b6679148719c1f6074f0ad975e, Apache-2.0) → `Valid skill: skills/flipside`.
+
+## 16:27 — AC8 token count VERIFIED (propose step)
+- User ran `claude -p "<propose checkout-banner → 'Faster checkout'>" --output-format json --allowedTools ...` → opened PR #3 by itself.
+- From the JSON `usage`: model claude-opus-5-5, 9 turns, 79.3 s; input 16, output 2,052, cache_creation 35,247, cache_read 306,271
+  (343,586 total processed; 37,315 excluding cache reads).
+- INFERRED: most cache-read tokens are Claude Code's own system prompt and tool definitions re-read each turn, not Flipside's output.
