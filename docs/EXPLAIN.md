@@ -35,7 +35,7 @@ that undoes it.
 - **`evaluate <key> <feature>`**: for each sample user, runs
   `flagsmith eval <feature> --identity <id> --trait plan=pro ...`. This asks Flagsmith's own engine what that
   user would get. The CLI evaluates these transiently: no identity is saved (checked: identity count stays 0).
-- **`table` / `print_table`**: pairs before/after **by user id** (fails if a user is missing), marks rows that differ with `*`, counts them.
+- **`table` / `print_table`**: pairs before/after **by user id** (fails if a user is missing), marks rows that differ with `*`, counts them, and adds a "blast radius" line: for each trait, the values the flipping users have (`plan=pro (all 3)` means every flipping user is pro).
 - **`users_drift`**: re-evaluates the sample users and compares with the PR's "before" column.
 - If any single `flagsmith eval` fails, `evaluate` exits with an error (macOS bash 3.2 has no `inherit_errexit`, so this is explicit).
 

@@ -14,6 +14,8 @@ drift '{"a":1}' '{"a":1}' >/dev/null && pass "no drift when equal" || fail "no d
 t=$(table $'{"id":"a","traits":"","result":"OFF"}\n{"id":"b","traits":"","result":"OFF"}' $'{"id":"b","result":"ON"}\n{"id":"a","result":"OFF"}')
 [ "$(jq -c '[.[] | [.id, .after, .flips]]' <<<"$t")" = '[["a","OFF",false],["b","ON",true]]' ] && pass "table joins on user id" || fail "table join: $t"
 table '{"id":"a","traits":"","result":"OFF"}' '{"id":"x","result":"ON"}' >/dev/null 2>&1 && fail "table accepted a missing user" || pass "table refuses a missing user"
+br=$(print_table '[{"id":"a","traits":"plan=pro,country=IN","before":"OFF","after":"ON","flips":true},{"id":"b","traits":"plan=pro,country=SG","before":"OFF","after":"ON","flips":true},{"id":"c","traits":"plan=free,country=US","before":"OFF","after":"OFF","flips":false}]' | tail -1)
+[ "$br" = "flipping users: country=IN,SG · plan=pro (all 2)" ] && pass "blast-radius line" || fail "blast-radius line: $br"
 
 ./demo/seed.sh >/dev/null && pass "seed (idempotent re-run)" || fail "seed"
 

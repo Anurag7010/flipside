@@ -90,4 +90,9 @@ users_drift() {
 print_table() {
   jq -r '.[] | "\(.id | . + "        " | .[0:8]) \(.traits | . + "                    " | .[0:20]) \(.before)→\(.after)\(if .flips then "  *" else "" end)"' <<<"$1"
   jq -r '"\([.[] | select(.flips)] | length) of \(length) users flip (* = flips; users are SIMULATED)"' <<<"$1"
+  # Blast radius: what the flipping users have in common, per trait.
+  jq -r '[.[] | select(.flips and .traits != "") | .traits | split(",") | map(split("=") | {(.[0]): .[1]}) | add] as $u
+    | select($u | length > 0)
+    | "flipping users: " + ([$u[] | keys[]] | unique | map(. as $k | ([$u[][$k]] | unique) as $v
+        | if ($v | length) == 1 then "\($k)=\($v[0]) (all \($u | length))" else "\($k)=\($v | join(","))" end) | join(" · "))' <<<"$1"
 }

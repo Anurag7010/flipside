@@ -6,3 +6,5 @@ video/out/
 *.aiff
 flagsmith.json
 .playwright-mcp/
+video/remotion/node_modules/
+video/remotion/out/

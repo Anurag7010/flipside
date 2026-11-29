@@ -30,6 +30,7 @@ hana     plan=team,country=JP OFF→OFF
 ivan     plan=free,country=PL OFF→OFF
 jo       plan=free,country=GB OFF→OFF
 3 of 10 users flip (* = flips; users are SIMULATED)
+flipping users: country=BR,IN,SG · plan=pro (all 3)
 ```
 
 A teammate merges. Then `apply.sh` applies the change:
