@@ -1,0 +1,71 @@
+1
+00:00:00,300 --> 00:00:05,353
+Self-hosted Flagsmith is free, but change requests and audit logs are paid features.
+
+2
+00:00:05,703 --> 00:00:09,839
+So a coding agent with your key can flip production, with no review.
+
+3
+00:00:10,189 --> 00:00:16,599
+Flipside is an agent skill that turns every flag change into a pull request, and shows exactly who flips.
+
+4
+00:00:17,649 --> 00:00:21,053
+We ask Claude Code to turn on new-checkout for pro users.
+
+5
+00:00:21,403 --> 00:00:23,913
+Following the skill, it runs the preview.
+
+6
+00:00:24,263 --> 00:00:31,462
+Flagsmith evaluates ten simulated users now, and again in a throwaway clone of the environment with the change applied.
+
+7
+00:00:31,812 --> 00:00:35,541
+Three of ten flip. That table becomes the pull request body.
+
+8
+00:00:35,891 --> 00:00:38,219
+Nothing in Flagsmith has changed yet.
+
+9
+00:00:58,009 --> 00:01:02,174
+A teammate reviews and merges the pull request. The merge is the approval.
+
+10
+00:01:02,524 --> 00:01:11,434
+Only now does apply run. It confirms the merge, checks the flag has not drifted, applies the change, and re-checks all ten users against the table.
+
+11
+00:01:20,409 --> 00:01:24,261
+In the Flagsmith dashboard, the pro-users override is now on.
+
+12
+00:01:25,311 --> 00:01:30,087
+Now someone edits a different flag by hand, after its pull request was approved.
+
+13
+00:01:31,137 --> 00:01:36,921
+When that approved change is applied, Flipside sees the drift, names the field, and refuses.
+
+14
+00:01:37,271 --> 00:01:41,853
+And the earlier change is undone with one command, back to the exact snapshot.
+
+15
+00:01:59,737 --> 00:02:01,166
+The dashboard agrees.
+
+16
+00:02:02,216 --> 00:02:08,505
+Every step uses the Flagsmith CLI against self-hosted Flagsmith. There is no LLM inside the scripts.
+
+17
+00:02:08,855 --> 00:02:14,575
+A headless Claude Code run opened a pull request on its own, with about two thousand output tokens.
+
+18
+00:02:14,925 --> 00:02:18,015
+Flipside is entered in tracks four, three and two.

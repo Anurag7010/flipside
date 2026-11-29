@@ -53,3 +53,11 @@
 - From the JSON `usage`: model claude-opus-5-5, 9 turns, 79.3 s; input 16, output 2,052, cache_creation 35,247, cache_read 306,271
   (343,586 total processed; 37,315 excluding cache reads).
 - INFERRED: most cache-read tokens are Claude Code's own system prompt and tool definitions re-read each turn, not Flipside's output.
+
+## 16:45 — Demo video built (all footage is real runs)
+- Tapes: video/t1-propose.tape (PR #5), t2-apply.tape (merged by Anurag7010 → apply → verified 10/10), t3-drift-revert.tape
+  (apply PR #3 → `DRIFT: default.value was "Hand Edit", now "Quick fix from the dashboard". Refusing.` exit=3; revert → snapshot).
+- Dashboard: Playwright screenshots of the real self-hosted dashboard (override ON; hand edit; after revert).
+- `uv run --with pillow python video/build.py` → video/out/flipside-demo.mp4: 138.8 s, h264 1280x720 + aac, mean −21.4 dB; captions burned in (Pillow + ffmpeg overlay; this ffmpeg lacks the subtitles filter), SRT at video/captions.srt.
+- QA frames at 10/45/75/100/130 s checked: no keys or tokens visible.
+- History rewritten to remove Co-Authored-By trailers (user request); main force-pushed.
