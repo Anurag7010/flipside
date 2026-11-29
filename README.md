@@ -9,7 +9,7 @@ PR was opened, and every apply can be **reverted with one command**. It runs aga
 
 Built for Toggle Wars (Flagsmith hackathon), **Track 4: Flagsmith Agent Skills**.
 
-**Demo video (2:03):** _link added at submission_
+**Demo video (2:03):** https://youtu.be/ZAGonDEh0zM
 
 ![How Flipside works: agent → preview.sh → pull request → human merge → apply.sh](docs/img/t4-1-workflow.png)
 
