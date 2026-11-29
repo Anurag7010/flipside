@@ -30,3 +30,12 @@
   `flag get new-checkout` before == after `{"enabled":false,"segment_overrides":0,"value":null}`; scratch env deleted (`["Development"]`).
 - AC4 (partial) VERIFIED: `apply.sh <id>` with no PR → `NOT MERGED: no PR for flipside/<id>. Refusing.` exit=2.
 - Pending: GitHub remote for AC3–AC6.
+
+## 16:20 — AC3, AC4, AC5, revert VERIFIED
+- AC3: PR #1 https://github.com/Anurag7010/flipside/pull/1 (segment:pro-users=on, table in body); PR #2 (checkout-banner value).
+- AC4: `apply.sh new-checkout-20261129161716` before merge → `NOT MERGED: PR #1 is OPEN. Refusing.` exit=2.
+- User merged #1 and #2 (`gh pr merge`). AC5: `apply.sh new-checkout-20261129161716` → `no drift (hash 291a6901e2c0)`, `applied`, `verified: 10/10 users match the PR table`;
+  spot check `eval new-checkout --identity alice --trait plan=pro` → `true TARGETING_MATCH; segment=pro-users`, bob/free → `false DEFAULT`.
+- Double apply → 3 DRIFT lines, exit=3. Revert → `reverted: … matches the pre-apply snapshot`; double revert → DRIFT exit=3; re-apply OK.
+- `make test` → 7 PASS, 0 failures. SKILL.md 88 lines.
+- Pending: AC6 (user's dashboard edit on checkout-banner), AC7 validator, AC8 tokens.
