@@ -197,9 +197,9 @@ Then, with the repo pushed to your own GitHub remote, ask Claude Code:
 
 A headless run opened [PR #3](https://github.com/Anurag7010/flipside/pull/3) on its own:
 
-| Turns | Output tokens | Non-cached input | Cache-read | Model |
-|:---:|:---:|:---:|:---:|:---:|
-| 9 | **2,052** | 37,315 <sub>(16 input + 35,247 cache creation)</sub> | 306,271 | claude-opus-5-5 |
+| Turns | Output tokens | Non-cached input | Total (submitted) | Cache-read | Model |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 9 | 2,052 | 37,315 <sub>(16 input + 35,247 cache creation)</sub> | **39,367** | 306,271 | claude-opus-5-5 |
 
 <sub>Command: <code>claude -p "Use the flipside skill …: set checkout-banner to 'Faster checkout' in Development. Propose only …" --output-format json</code>. Numbers are from the run's JSON <code>usage</code> field.
 INFERRED: most cache-read tokens are Claude Code's own system prompt and tools, re-read each turn. The scripts keep output small on purpose:
