@@ -14,7 +14,7 @@ showing **exactly which users flip**, applied only after a human merges.
 
 **[▶ Watch the demo (2:03)](https://youtu.be/ZAGonDEh0zM)** · [How it works](#how-it-works) · [Setup](#setup-from-a-clean-clone) · [Verified results](#verified-results) · [Plain-language walkthrough](docs/EXPLAIN.md)
 
-<img src="docs/img/t4-1-workflow.png" alt="How Flipside works: agent → preview.sh → pull request → human merge → apply.sh" width="820">
+<img src="docs/img/workflow-hero.png" alt="How Flipside works: agent → preview.sh → pull request → human merge → apply.sh" width="860">
 
 </div>
 
@@ -28,7 +28,7 @@ key, including your AI agent, can flip production instantly, and nobody sees who
 
 **Flipside puts a pull request in between:**
 
-| | |
+| Guarantee | What it means |
 |---|---|
 | **Who flips** | Every proposed change comes with a table of which users see something different, computed by Flagsmith itself. |
 | **Human approval** | Nothing changes until a teammate merges the PR. The merge *is* the approval. |
