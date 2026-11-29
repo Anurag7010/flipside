@@ -39,3 +39,7 @@
 - Double apply → 3 DRIFT lines, exit=3. Revert → `reverted: … matches the pre-apply snapshot`; double revert → DRIFT exit=3; re-apply OK.
 - `make test` → 7 PASS, 0 failures. SKILL.md 88 lines.
 - Pending: AC6 (user's dashboard edit on checkout-banner), AC7 validator, AC8 tokens.
+
+## 16:21 — AC6 VERIFIED (drift refusal)
+- User changed checkout-banner in the dashboard to "Hand Edit" after PR #2 was previewed and merged.
+- `apply.sh checkout-banner-20261129161736` → `DRIFT: default.value was "Classic checkout", now "Hand Edit". Refusing.` exit=3; value still "Hand Edit" afterwards.
